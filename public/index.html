@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스마트조명 제어 시스템</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 섹션 -->
+        <header class="header">
+            <h1 class="title">거실</h1>
+            <div class="menu-icon">
+                <i class="fas fa-ellipsis-v"></i>
+            </div>
+        </header>
+
+        <!-- 즐겨찾기 섹션 -->
+        <section class="favorite-section">
+            <h2 class="section-title">Favorite</h2>
+            
+            <!-- 조명 카드 그리드 -->
+            <div class="device-grid" id="deviceGrid">
+                <!-- 조명 카드들이 여기에 동적으로 추가됩니다 -->
+            </div>
+        </section>
+
+        <!-- 조명 제어 모달 -->
+        <div class="modal" id="controlModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">조명 제어</h3>
+                    <button class="close-btn" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="modal-body">
+                    <!-- 전원 제어 섹션 -->
+                    <div class="control-section">
+                        <div class="control-label">
+                            <span>전원</span>
+                            <div class="status-text" id="powerStatus">Off</div>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="powerToggle" class="toggle-input">
+                            <label for="powerToggle" class="toggle-label"></label>
+                        </div>
+                    </div>
+
+                    <!-- 색온도 제어 섹션 -->
+                    <div class="control-section">
+                        <div class="control-label">
+                            <span>색온도</span>
+                            <div class="status-text" id="temperatureStatus">3800 K</div>
+                        </div>
+                        <div class="slider-container">
+                            <div class="slider-track">
+                                <input type="range" id="temperatureSlider" class="slider" 
+                                       min="1" max="6500" value="3800" step="1">
+                                <div class="slider-caret"></div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>1 K</span>
+                                <span>6500 K</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 밝기 제어 섹션 -->
+                    <div class="control-section">
+                        <div class="control-label">
+                            <span>밝기</span>
+                            <div class="status-text" id="brightnessStatus">9%</div>
+                        </div>
+                        <div class="slider-container">
+                            <div class="slider-track">
+                                <input type="range" id="brightnessSlider" class="slider" 
+                                       min="0" max="100" value="9" step="1">
+                                <div class="slider-caret"></div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>0%</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 로딩 오버레이 -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner"></div>
+        </div>
+
+        <!-- 알림 메시지 -->
+        <div class="notification" id="notification"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 

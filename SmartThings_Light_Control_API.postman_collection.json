@@ -1,0 +1,291 @@
+{
+	"info": {
+		"_postman_id": "smartthings-light-control-api",
+		"name": "SmartThings Light Control API",
+		"description": "SmartThings 스마트조명 제어 API 테스트 컬렉션",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "조명 상태 조회",
+			"item": [
+				{
+					"name": "모든 조명 상태 조회",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/devices/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"devices",
+								"status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "특정 조명 상태 조회",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/devices/{{device_id_1}}/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"devices",
+								"{{device_id_1}}",
+								"status"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "조명 제어",
+			"item": [
+				{
+					"name": "조명 전원 켜기",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"power\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/devices/{{device_id_1}}/power",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"devices",
+								"{{device_id_1}}",
+								"power"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "조명 전원 끄기",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"power\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/devices/{{device_id_1}}/power",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"devices",
+								"{{device_id_1}}",
+								"power"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "조명 밝기 설정",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"brightness\": 50\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/devices/{{device_id_1}}/brightness",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"devices",
+								"{{device_id_1}}",
+								"brightness"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "조명 색온도 설정",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"temperature\": 5000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/devices/{{device_id_1}}/color-temperature",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"devices",
+								"{{device_id_1}}",
+								"color-temperature"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "설정 관리",
+			"item": [
+				{
+					"name": "설정 리로드",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/reload-config",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"reload-config"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "새로운 조명 추가",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"deviceId\": \"new-device-id-here\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/devices/add",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"devices",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "조명 목록 조회",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/devices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"devices"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+} 
